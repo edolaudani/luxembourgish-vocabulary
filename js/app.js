@@ -208,10 +208,13 @@ async function connectWithPassword(password) {
   } catch (error) {
     if (error.status === 401) {
       clearAppPassword();
+      ui.loginInput.value = "";
       ui.loginMessage.textContent = "Incorrect password. Please try again.";
     } else {
       ui.loginMessage.textContent = error.message;
     }
+    if (!ui.loginDialog.open) ui.loginDialog.showModal();
+    ui.loginInput.focus();
   } finally {
     ui.loginSubmit.disabled = false;
   }
