@@ -95,3 +95,8 @@ button { -webkit-tap-highlight-color: transparent; }
   .stat { padding: 12px 10px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+.login-content { padding-top: 34px; }
+.login-submit { width: 100%; }
+#login-dialog { overflow: visible; }
+#login-dialog::backdrop { background: rgba(20, 26, 21, .5); backdrop-filter: blur(4px); }
