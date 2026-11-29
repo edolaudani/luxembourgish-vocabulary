@@ -1,7 +1,13 @@
-import { fetchVocabulary, saveAnswer, updateWord } from "./api.js";
+import { fetchVocabulary, saveAnswer, updateWord, getAppPassword, setAppPassword, clearAppPassword } from "./api.js";
 
 const $ = (id) => document.getElementById(id);
 const ui = {
+  appShell: $("app-shell"),
+  loginDialog: $("login-dialog"),
+  loginForm: $("login-form"),
+  loginInput: $("app-password"),
+  loginMessage: $("login-message"),
+  loginSubmit: $("login-submit"),
   counter: $("word-counter"),
   score: $("word-score"),
   english: $("english-word"),
@@ -185,22 +191,47 @@ async function submitEdit(event) {
   }
 }
 
-async function start() {
+async function connectWithPassword(password) {
+  ui.loginMessage.textContent = "Connecting to Notion…";
+  ui.loginSubmit.disabled = true;
+  setAppPassword(password);
+
   try {
     words = await fetchVocabulary();
     if (!words.length) {
       throw new Error("No vocabulary was found. Check that your Notion database contains words and that the connection has access.");
     }
+    ui.loginDialog.close();
+    ui.appShell.hidden = false;
     ui.note.textContent = "Connected to your Notion vocabulary.";
     renderNextWord();
   } catch (error) {
-    ui.counter.textContent = "Connection problem";
-    ui.english.textContent = "Your vocabulary could not be loaded.";
-    ui.reveal.disabled = true;
-    ui.note.textContent = error.message;
-    setFeedback("Check the Cloudflare Worker connection and try refreshing.");
+    if (error.status === 401) {
+      clearAppPassword();
+      ui.loginMessage.textContent = "Incorrect password. Please try again.";
+    } else {
+      ui.loginMessage.textContent = error.message;
+    }
+  } finally {
+    ui.loginSubmit.disabled = false;
   }
 }
+
+async function start() {
+  const savedPassword = getAppPassword();
+  if (savedPassword) {
+    await connectWithPassword(savedPassword);
+  } else {
+    ui.loginDialog.showModal();
+    ui.loginInput.focus();
+  }
+}
+
+ui.loginForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const password = ui.loginInput.value;
+  if (password) connectWithPassword(password);
+});
 
 ui.reveal.addEventListener("click", revealAnswer);
 ui.known.addEventListener("click", () => recordAnswer("known"));
