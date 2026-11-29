@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f4">
+  <meta name="description" content="A simple Luxembourgish vocabulary learning app.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Lëtzebuergesch">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/icons/icon-192.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.svg">
+  <link rel="stylesheet" href="./css/style.css">
+  <title>Luxembourgish Vocabulary</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Luxembourgish Vocabulary home">
+        <span class="brand-mark" aria-hidden="true">L</span>
+        <span>Lëtzebuergesch</span>
+      </a>
+      <button class="icon-button" id="install-button" type="button" hidden aria-label="Install app" title="Install app">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M5 17v3h14v-3"/></svg>
+      </button>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">VOCABULARY PRACTICE</p>
+      <h1 id="page-title">Build your Luxembourgish.</h1>
+      <p class="intro-copy">A little practice, one word at a time.</p>
+    </section>
+
+    <section class="quiz-card" aria-live="polite">
+      <div class="card-meta">
+        <span class="word-counter" id="word-counter">Loading vocabulary…</span>
+        <span class="score-pill" id="word-score" hidden>Score 0</span>
+      </div>
+
+      <div class="question-area">
+        <p class="field-label">ENGLISH</p>
+        <h2 class="question-word" id="english-word">Please wait</h2>
+        <div class="answer-area" id="answer-area" hidden>
+          <div class="answer-divider"></div>
+          <p class="field-label">LËTZEBUERGESCH</p>
+          <p class="answer-word" id="luxembourgish-word"></p>
+        </div>
+      </div>
+
+      <button class="button button-primary reveal-button" id="reveal-button" type="button" disabled>
+        Reveal Luxembourgish
+      </button>
+
+      <div class="answer-actions" id="answer-actions" hidden>
+        <button class="button button-muted" id="unknown-button" type="button">I don't know</button>
+        <button class="button button-primary" id="known-button" type="button">I know it <span aria-hidden="true">+10</span></button>
+      </div>
+      <button class="button button-quiet skip-button" id="skip-button" type="button" hidden>Skip this word</button>
+
+      <div class="card-footer">
+        <span id="feedback" role="status" aria-live="polite"></span>
+        <button class="edit-trigger" id="edit-button" type="button" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5 5 5M4 20l4.5-1 10-10a2.1 2.1 0 0 0-3-3l-10 10L4 20Z"/></svg>
+          Edit word
+        </button>
+      </div>
+    </section>
+
+    <section class="stats-row" aria-label="Learning statistics">
+      <div class="stat"><strong id="known-count">0</strong><span>Known</span></div>
+      <div class="stat"><strong id="available-count">0</strong><span>In your pool</span></div>
+      <div class="stat"><strong id="skipped-count">0</strong><span>Skipped</span></div>
+    </section>
+
+    <p class="app-note" id="connection-note">Your vocabulary and scores are stored in Notion.</p>
+  </main>
+
+  <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-title">
+    <form method="dialog" class="dialog-close-row">
+      <button class="icon-button close-button" aria-label="Close editing panel" value="cancel" type="submit">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <div class="dialog-content">
+      <p class="eyebrow">CORRECT A VOCABULARY ITEM</p>
+      <h2 id="edit-title">Edit word</h2>
+      <p class="dialog-description">Changes are saved to your Notion vocabulary. The learning score will not change.</p>
+      <form id="edit-form">
+        <label class="form-field">
+          <span>Luxembourgish</span>
+          <input id="edit-luxembourgish" name="luxembourgish" type="text" maxlength="500" required autocomplete="off">
+        </label>
+        <label class="form-field">
+          <span>English</span>
+          <input id="edit-english" name="english" type="text" maxlength="500" required autocomplete="off">
+        </label>
+        <p class="form-message" id="edit-message" role="status"></p>
+        <div class="dialog-actions">
+          <button class="button button-muted" id="cancel-edit" type="button">Cancel</button>
+          <button class="button button-primary" id="save-edit" type="submit">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
