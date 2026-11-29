@@ -15,7 +15,7 @@
   <title>Luxembourgish Vocabulary</title>
 </head>
 <body>
-  <main class="app-shell">
+  <main class="app-shell" id="app-shell" hidden>
     <header class="topbar">
       <a class="brand" href="./" aria-label="Luxembourgish Vocabulary home">
         <span class="brand-mark" aria-hidden="true">L</span>
@@ -75,6 +75,22 @@
 
     <p class="app-note" id="connection-note">Your vocabulary and scores are stored in Notion.</p>
   </main>
+
+  <dialog class="edit-dialog" id="login-dialog" aria-labelledby="login-title">
+    <div class="dialog-content login-content">
+      <p class="eyebrow">PRIVATE VOCABULARY</p>
+      <h2 id="login-title">Welcome back</h2>
+      <p class="dialog-description">Enter your app password to load your vocabulary from Notion.</p>
+      <form id="login-form">
+        <label class="form-field">
+          <span>App password</span>
+          <input id="app-password" name="password" type="password" required autocomplete="current-password">
+        </label>
+        <p class="form-message" id="login-message" role="alert"></p>
+        <button class="button button-primary login-submit" id="login-submit" type="submit">Continue</button>
+      </form>
+    </div>
+  </dialog>
 
   <dialog class="edit-dialog" id="edit-dialog" aria-labelledby="edit-title">
     <form method="dialog" class="dialog-close-row">
