@@ -1,4 +1,17 @@
 const API_BASE_URL = "https://luxembourgish-learning.e-laudani27.workers.dev";
+const PASSWORD_KEY = "luxembourgishVocabularyPassword";
+
+export function getAppPassword() {
+  return sessionStorage.getItem(PASSWORD_KEY) || "";
+}
+
+export function setAppPassword(password) {
+  sessionStorage.setItem(PASSWORD_KEY, password);
+}
+
+export function clearAppPassword() {
+  sessionStorage.removeItem(PASSWORD_KEY);
+}
 
 async function request(path, options = {}) {
   let response;
@@ -7,6 +20,7 @@ async function request(path, options = {}) {
       ...options,
       headers: {
         "Content-Type": "application/json",
+        "X-App-Password": getAppPassword(),
         ...(options.headers || {})
       }
     });
@@ -16,7 +30,9 @@ async function request(path, options = {}) {
 
   const payload = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(payload.error || `Request failed (${response.status}).`);
+    const error = new Error(payload.error || `Request failed (${response.status}).`);
+    error.status = response.status;
+    throw error;
   }
   return payload;
 }
